@@ -45,7 +45,8 @@ ALLOW_NOT_PROMOTED_CONFIG: bool = True     # True = allow running winner_candida
 LIVE_CONFIG_OVERRIDE: Optional[str] = None # Path to a specific winner json; None = winner.json, else winner_candidate.json
 MARKET_CLOSE_IST_HOUR: float = 16.0        # Exclude today's incomplete bar if run before this hour IST
 
-STARTING_CASH_INR: float = 0.0             # Free cash in broker account on first run. 0 = no BUY orders planned.
+STARTING_CASH_INR: float = 10000.0             # Free cash in broker account on first run. 0 = no BUY orders planned.
+WALLET_CASH_INR: Optional[float] = 10000    # Set to your exact broker cash (e.g. 45000.0) to sync wallet; None = auto-track
 COLAB_WORK_DIR: str = "/content/drive/MyDrive/nse_live_v14"
 WORK_DIR_OVERRIDE: Optional[str] = None    # Local override (e.g. nifty50_backtest folder to share data_cache)
 
@@ -1939,6 +1940,13 @@ def apply_manual_inputs(st: Dict[str, Any], grid: MarketGrid) -> List[str]:
         st["cash"] += float(c["amount"])
         st["applied_cash_ids"].append(c["id"])
         notes.append(f"CASH {c['amount']:+,.0f} ({c['id']})")
+
+    if WALLET_CASH_INR is not None:
+        old_cash = float(st["cash"])
+        st["cash"] = float(WALLET_CASH_INR)
+        if abs(st["cash"] - old_cash) > 0.01:
+            notes.append(f"WALLET SYNCED: {inr(old_cash)} -> {inr(st['cash'])}")
+            
     return notes
 
 

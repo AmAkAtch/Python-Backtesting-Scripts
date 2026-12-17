@@ -54,7 +54,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 
 ENGINE_VERSION: str = "V14.0-CRYPTO"
 UNIVERSE_NAME: str = "TOP_CRYPTO_LIQUID"
-TOP_N_COINS: int = 30                       # Top coins by market cap / volume (stablecoins, wrappers, staking derivatives filtered out)
+TOP_N_COINS: int = 20                       # Top coins by market cap / volume (stablecoins, wrappers, staking derivatives filtered out)
 
 MACRO_INDEX_NAME: str = "BTC"               # Regime-filter series
 MACRO_INDEX_TICKER: str = "BTC"

@@ -1,0 +1,58 @@
+{
+ "schema": 2,
+ "config_hash": "V14.0-CRYPTO:af4ab27b",
+ "last_bar_date": "2026-12-13",
+ "cash": 7000.0,
+ "fx_account": 105.16,
+ "size_w": 0.25,
+ "positions": [],
+ "watchlist": [],
+ "plan": {
+  "made_after_bar": "2026-12-13",
+  "orders": [],
+  "starved": false
+ },
+ "closed_trades": [
+  {
+   "coin": "ONDO",
+   "entry_date": "2026-09-25",
+   "exit_date": "2026-11-25",
+   "entry_price": 0.4093381513883606,
+   "exit_price": 0.2775,
+   "units": 4532.396,
+   "pnl": -605.12,
+   "reason": "TRAIL_ATR_STOP",
+   "fx_lock": 105.16
+  },
+  {
+   "coin": "LTC",
+   "entry_date": "2026-09-25",
+   "exit_date": "2026-11-25",
+   "entry_price": 67.5912894636744,
+   "exit_price": 40.7797,
+   "units": 14.512080000000001,
+   "pnl": -392.64,
+   "reason": "TRAIL_ATR_STOP",
+   "fx_lock": 105.16
+  },
+  {
+   "coin": "H",
+   "entry_date": "2026-08-21",
+   "exit_date": "2026-11-25",
+   "entry_price": 0.07095663750475466,
+   "exit_price": 0.012,
+   "units": 13881.12,
+   "pnl": -819.29,
+   "reason": "TRAIL_ATR_STOP",
+   "fx_lock": 105.16
+  }
+ ],
+ "applied_manual_ids": [
+  "ONDO|2026-09-25|43.1|None|43.046",
+  "LTC|2026-09-25|0.138|None|7107.9",
+  "H|2026-08-21|132|None|7.4618"
+ ],
+ "applied_cash_ids": [],
+ "applied_remove_ids": [],
+ "next_id": 4
+}

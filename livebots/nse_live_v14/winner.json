@@ -1,24 +1,24 @@
 {
-    "version": "V14.0",
-    "param_hash": "84019a74",
-    "study_name": "nse_swing_v14.0_pool_lm250_sc100_84019a74",
+    "version": "V14.1",
+    "param_hash": "2793f645",
+    "study_name": "nse_swing_v14.1_pool_lm250_sc100_2793f645",
     "universe": "POOL_LM250_SC100",
     "status": "PROMOTED",
     "gates": [
         {
             "name": "Continuous-slice OOS beats NIFTYBEES",
             "pass": true,
-            "detail": "OOS 27.48% vs benchmark 6.26%"
+            "detail": "OOS 26.18% vs benchmark 6.66%"
         },
         {
             "name": "Continuous-slice OOS beats the equal-weight survivor basket of the same universe (survivorship-neutral)",
             "pass": true,
-            "detail": "OOS 27.48% vs basket 18.39%"
+            "detail": "OOS 26.18% vs basket 17.07%"
         },
         {
             "name": "Fresh-start OOS (cold restart on the OOS window, starting capital) beats NIFTYBEES",
             "pass": true,
-            "detail": "fresh OOS 27.32% vs benchmark 6.26% (survivor basket 18.39%); 69 trades"
+            "detail": "fresh OOS 28.24% vs benchmark 6.66% (survivor basket 17.07%); 53 trades"
         },
         {
             "name": "IS placebo rank >= 95th",
@@ -28,47 +28,47 @@
         {
             "name": "OOS placebo rank >= 80th",
             "pass": true,
-            "detail": "84.0th percentile"
+            "detail": "94.0th percentile"
         },
         {
             "name": "Organic IS CAGR (open gains at 30% credit) still beats the survivor basket (median over 4 cut dates)",
             "pass": true,
-            "detail": "organic median 45.7% vs basket 28.1% (headline 51.5%); by cut (organic vs basket): actual 48.2% vs 29.0%, -42 bars 46.1% vs 29.3%, -84 bars 44.3% vs 27.0%, -126 bars 45.4% vs 27.2%; rupee share of profit still open (information): median 31.6%, worst 34.8%"
+            "detail": "organic median 51.0% vs basket 28.3% (headline 55.7%); by cut (organic vs basket): actual 59.2% vs 29.2%, -42 bars 50.8% vs 29.4%, -84 bars 51.3% vs 27.4%, -126 bars 50.2% vs 27.2%; rupee share of profit still open (information): median 14.4%, worst 31.8%"
         },
         {
             "name": "Leave-top-5-out IS CAGR still beats benchmark",
             "pass": true,
-            "detail": "37.94% vs 15.39%"
+            "detail": "50.14% vs 15.40%"
         },
         {
             "name": "No single year > 40% of total log-return",
             "pass": true,
-            "detail": "best year 2020 = 18.6%"
+            "detail": "best year 2022 = 17.0%"
         },
         {
             "name": "Beats NIFTYBEES in >= 70% of calendar years (year-on-year goal)",
             "pass": true,
-            "detail": "10 of 11 years"
+            "detail": "9 of 11 years"
         },
         {
             "name": "Lottery guard: top-5 trades <= 50% of total profit (each trade as % of equity at entry)",
             "pass": true,
-            "detail": "33.3% (in rupees it would read 47.4%)"
+            "detail": "23.0% (in rupees it would read 54.2%)"
         },
         {
             "name": "Max drawdown <= 1.25x benchmark's",
             "pass": true,
-            "detail": "32.4% vs benchmark 36.3%"
+            "detail": "28.2% vs benchmark 36.3%"
         },
         {
             "name": "Neighborhood stable (all active params +/- 1 step, MA types, floor)",
             "pass": true,
-            "detail": "88% of neighbors beat the benchmark net of DD penalty (rule: >= 80%, median not far below the candidate, p10 > 0)"
+            "detail": "96% of neighbors beat the benchmark net of DD penalty (rule: >= 80%, median not far below the candidate, p10 > 0)"
         },
         {
             "name": "Deposit-timing / start-date robust (p10 score > 0)",
             "pass": true,
-            "detail": "p10 score +7.05 over 15 timing variants"
+            "detail": "p10 score +9.30 over 15 timing variants"
         },
         {
             "name": "Seeds agreeing on the strategy family >= 2",
@@ -76,195 +76,194 @@
             "detail": "3 of 3 seeds"
         }
     ],
-    "is_score": 6.96674439933285,
+    "is_score": 6.0771317397233275,
     "is_metrics": {
-        "score": 10.541603376515285,
+        "score": 9.284549529278877,
         "full": {
-            "trades": 180,
-            "net_pnl": 6309730.1963230595,
-            "cagr": 50.17245025895431,
-            "total_return": 2449.563329370678,
-            "win_rate": 45.0,
-            "pure_win_rate": 38.333333333333336,
-            "be_rate": 48.333333333333336,
-            "loss_rate": 13.333333333333334,
-            "profit_factor": 9.863481767519367
-        },
-        "eot_trades": 12,
-        "eot_pnl": 684826.2843646888,
-        "eot_profit_share": 0.10853495522895185,
-        "cagr_organic": 48.211393756147515,
-        "trimmed_cagr": 45.52634880757599,
-        "excess_cagr": 30.139802674555376,
-        "bench_max_dd": 36.33661476577137,
-        "max_dd": 32.36831630584576,
-        "closed_trade_dd_pct": 14.757828543646784,
-        "utilization": 96.19644361047223,
-        "obj_core": 10.541603376515285,
-        "dd_penalty": 0.0,
-        "year_excess_raw": [
-            -6.186847847811606,
-            24.60352303192299,
-            -7.314810724277809,
-            26.65871640086266,
-            70.38922048532123,
-            30.96130975847477,
-            10.399774163315278,
-            25.911216113423087
-        ],
-        "excess_vs_basket_cagr": 16.529736490643437
-    },
-    "oos_metrics": {
-        "score": -0.509761080704628,
-        "full": {
-            "trades": 69,
-            "net_pnl": 166972.62385731234,
-            "cagr": 27.322423456529688,
-            "total_return": 89.93423652241901,
-            "win_rate": 30.434782608695656,
-            "pure_win_rate": 24.637681159420293,
-            "be_rate": 50.72463768115942,
-            "loss_rate": 24.637681159420293,
-            "profit_factor": 3.671452769715207
+            "trades": 161,
+            "net_pnl": 10721415.054347532,
+            "cagr": 60.19409563605092,
+            "total_return": 4203.718327854806,
+            "win_rate": 63.975155279503106,
+            "pure_win_rate": 63.975155279503106,
+            "be_rate": 1.2422360248447204,
+            "loss_rate": 34.78260869565217,
+            "profit_factor": 6.198986688295158
         },
         "eot_trades": 11,
-        "eot_pnl": 18916.49151836849,
-        "eot_profit_share": 0.1132909759777969,
-        "cagr_organic": 25.168362264812405,
-        "trimmed_cagr": 24.011967316358113,
-        "excess_cagr": 17.75653230161008,
-        "bench_max_dd": 15.234440367699342,
-        "max_dd": 27.597645420208995,
-        "closed_trade_dd_pct": 11.054566218166634,
-        "utilization": 93.18464720209002,
-        "obj_core": 2.581040182422785,
-        "dd_penalty": 3.090801263127413,
+        "eot_pnl": 542111.7486745422,
+        "eot_profit_share": 0.05056345136593849,
+        "cagr_organic": 59.210785368837904,
+        "trimmed_cagr": 56.7767947163357,
+        "excess_cagr": 41.37427266160372,
+        "bench_max_dd": 36.33661476577137,
+        "max_dd": 28.18414796204673,
+        "closed_trade_dd_pct": 22.215550978111317,
+        "utilization": 84.03484357485308,
+        "obj_core": 9.284549529278877,
+        "dd_penalty": 0.0,
         "year_excess_raw": [
-            -8.254584008049214,
-            0.9290729758322911,
-            30.455570463770187
+            13.492677601164925,
+            20.823898226914814,
+            3.4058483270317685,
+            -4.67348703390056,
+            -6.43413352925819,
+            45.63201634719195,
+            96.37037939175634,
+            34.18830100311476
         ],
-        "excess_vs_basket_cagr": 5.623378601961033
+        "excess_vs_basket_cagr": 27.59552858071113
+    },
+    "oos_metrics": {
+        "score": -4.077081155548468,
+        "full": {
+            "trades": 53,
+            "net_pnl": 190850.2530650194,
+            "cagr": 28.241754788460582,
+            "total_return": 93.86209649741413,
+            "win_rate": 50.943396226415096,
+            "pure_win_rate": 50.943396226415096,
+            "be_rate": 0.0,
+            "loss_rate": 49.056603773584904,
+            "profit_factor": 2.7116906866022474
+        },
+        "eot_trades": 5,
+        "eot_pnl": 13534.22412589749,
+        "eot_profit_share": 0.07091541094937198,
+        "cagr_organic": 26.781385854183014,
+        "trimmed_cagr": 22.90510512208689,
+        "excess_cagr": 16.24431348823773,
+        "bench_max_dd": 15.234440367699342,
+        "max_dd": 18.733977101512977,
+        "closed_trade_dd_pct": 12.85556512399387,
+        "utilization": 73.37796867078077,
+        "obj_core": -3.2021969720950594,
+        "dd_penalty": 0.8748841834534087,
+        "year_excess_raw": [
+            -7.9620823219550765,
+            -10.634559595209026,
+            53.530445598984564
+        ],
+        "excess_vs_basket_cagr": 5.831073013093391
     },
     "oos_continuous_slice": {
-        "cagr": 27.481651402869602,
-        "max_dd": 32.424799131366115,
-        "trades": 76,
-        "net_pnl": 5851954.892411715,
-        "bars": 656
+        "cagr": 26.18382014902494,
+        "max_dd": 22.138417408129165,
+        "trades": 55,
+        "net_pnl": 9777719.584466886,
+        "bars": 657
     },
     "is_swing_capture": {
-        "total_25pct_runs": 3013,
-        "setup_run_capture": 0.001327580484566877,
-        "setup_mag_capture": 0.044553301354598625,
-        "portfolio_run_capture": 0.30578512396694213,
-        "capture_score": 0.3277205845654679
+        "total_25pct_runs": 3015,
+        "setup_run_capture": 0.0003316749585406302,
+        "setup_mag_capture": 0.01653814331828217,
+        "portfolio_run_capture": 0.25,
+        "capture_score": 0.12049870197730572
     },
     "oos_swing_capture": {
-        "total_25pct_runs": 1101,
+        "total_25pct_runs": 1085,
         "setup_run_capture": 0.0,
-        "setup_mag_capture": 0.018916274447930953,
-        "portfolio_run_capture": 0.2535211267605634,
-        "capture_score": 0.13511624605664968
+        "setup_mag_capture": 0.005794385998518567,
+        "portfolio_run_capture": 0.19117647058823528,
+        "capture_score": 0.04138847141798977
     },
     "is_post_tax": {
-        "pnl": 5363270.666874601,
-        "cagr": 47.26668472705655
+        "pnl": 9113202.796195403,
+        "cagr": 57.04658421510438
     },
     "oos_post_tax": {
-        "pnl": 133578.09908584988,
-        "cagr": 22.64095917944724
+        "pnl": 152680.20245201554,
+        "cagr": 23.42653222639912
     },
     "is_twr_analytics": {
-        "twr_corr": 0.5360801184169661,
-        "twr_beta": 0.8429674742683098,
-        "up_capture": 111.31540872141494,
-        "down_capture": 75.9585762061324
+        "twr_corr": 0.4605713768037256,
+        "twr_beta": 0.7015491521556463,
+        "up_capture": 105.43194344255605,
+        "down_capture": 60.30497940037797
     },
     "oos_twr_analytics": {
-        "twr_corr": 0.4753281630388072,
-        "twr_beta": 0.8656269644683784,
-        "up_capture": 102.74203514790379,
-        "down_capture": 74.11485008980839
+        "twr_corr": 0.40780803852798525,
+        "twr_beta": 0.6857149148988646,
+        "up_capture": 84.05875675090122,
+        "down_capture": 53.26064710106713
     },
-    "leave5_cagr": 37.94174327643367,
+    "leave5_cagr": 50.14471364771562,
     "top_5_scrips": [
-        "GVT&D",
-        "APARINDS",
+        "CUPID",
+        "IFCI",
+        "HSCL",
         "JBMA",
-        "RVNL",
-        "ADANIGREEN"
+        "RVNL"
     ],
     "is_placebo_suite": {
         "unconditioned": [
-            26.557340938938033,
-            19.30772869732378,
-            31.133817185091175
+            24.08360846496639,
+            19.41218236086699,
+            28.189309644407114
         ],
         "conditioned": [
-            27.936343219234757,
-            20.28962979462333,
-            37.03841267448487
+            27.27861878280595,
+            17.762682194656843,
+            35.78726032507714
         ]
     },
     "oos_placebo_suite": {
         "unconditioned": [
-            15.016070434772876,
-            6.744760539355875,
-            36.2694404375136
+            10.37044812212069,
+            -2.650299098344702,
+            23.042085101675173
         ],
         "conditioned": [
-            16.17234502956133,
-            0.21963164602701002,
-            37.57357055071871
+            12.014047039383712,
+            -0.8002685466579827,
+            29.20707886283615
         ]
     },
     "is_exposure_telemetry": {
-        "distinct_scrips": 120,
-        "max_single_stock_pct": 63.79809462241811,
-        "top5_share": 42.60797733466184
+        "distinct_scrips": 118,
+        "max_single_stock_pct": 31.239240700199318,
+        "top5_share": 23.269467959201577
     },
     "oos_exposure_telemetry": {
-        "distinct_scrips": 56,
-        "max_single_stock_pct": 31.071468267732328,
-        "top5_share": 81.11975268458386
+        "distinct_scrips": 48,
+        "max_single_stock_pct": 29.720757811415886,
+        "top5_share": 55.6366707061189
     },
     "seed_agreement": 3,
     "continuous_year_returns": {
-        "2016": 16.51215128057981,
-        "2017": 80.68718869685283,
-        "2018": -2.494984541203926,
-        "2019": 40.27207943519711,
-        "2020": 106.05144232532248,
-        "2021": 89.60435262109623,
-        "2022": 24.60559909801059,
-        "2023": 86.88927652618766,
-        "2024": 25.002093786718802,
-        "2025": 17.557988900172482,
-        "2026": 26.67972026643102
+        "2016": 36.19167815955342,
+        "2017": 76.90756330736185,
+        "2018": 8.225674510105652,
+        "2019": 8.939876000433888,
+        "2020": 29.228088129172967,
+        "2021": 104.27505901025623,
+        "2022": 110.5762033126108,
+        "2023": 95.16636313009343,
+        "2024": 68.44105494096053,
+        "2025": 0.1336300571547655,
+        "2026": 54.20094602954004
     },
     "best_params": {
         "entry_type": 3,
-        "adx_thresh": 30.0,
-        "price_lookback": 42,
-        "body_atr_mult": 0.6,
+        "adx_thresh": 35.0,
+        "price_lookback": 26,
+        "body_atr_mult": 1.5,
         "breakout_use_volume": true,
-        "vol_ma_len": 46,
-        "vol_mult": 2.9,
+        "vol_ma_len": 48,
+        "vol_mult": 3.7,
         "use_entry_filter_1": false,
         "use_market_macro_system": false,
         "size_w0": 0.08,
         "size_w_max": 0.15,
-        "size_reserve": 0.05,
+        "size_reserve": 0.2,
         "size_ramp": 0.02,
         "wl_revalidate": true,
-        "max_pyramid_layers": 2,
-        "avg_down_free_adds": 1,
+        "max_pyramid_layers": 1,
         "wl_mode": "WL_NONE",
         "tranche_floor": 15000.0,
-        "be_trigger_atr": 2.5,
-        "max_holding_bars": 185,
-        "sl_mult": 7.5,
+        "be_trigger_atr": 0.0,
+        "max_holding_bars": 95,
+        "sl_mult": 4.8,
         "trail_mode": "NONE",
         "use_exit_primary": false,
         "entry_filter_1": "NONE",
@@ -277,9 +276,10 @@
         "wl_dedupe": true,
         "wl_max_age_bars": 0,
         "whole_shares": true,
+        "avg_down_free_adds": 0,
         "pyramid_rule": 0,
         "pyramid_gap_bars": 0,
         "pyramid_progress_atr": 0.0
     },
-    "updated_at": "2026-11-16T22:40:03.118351"
+    "updated_at": "2026-11-25T10:44:33.780450"
 }

@@ -42,12 +42,13 @@ import requests
 # ==============================================================================
 # 1. SETTINGS (edit this block)
 # ==============================================================================
-DRY_RUN: bool = True                       # True = compute + show + email, save NOTHING. Set False once verified.
+DRY_RUN: bool = False                       # True = compute + show + email, save NOTHING. Set False once verified.
 SEND_EMAIL_NOTIFICATION: bool = True
 ALLOW_NOT_PROMOTED_CONFIG: bool = True     # True = use winner_candidate.json when winner.json is absent / not promoted
 LIVE_CONFIG_OVERRIDE: Optional[str] = None # Path to a specific winner json; None = winner.json, else winner_candidate.json
 
-STARTING_CASH_INR: float = 10000.0             # Free cash on first run (1 INR = 1 ledger unit; 0 = no new BUY orders planned)
+STARTING_CASH_INR: float = 1000.0             # Free cash on first run (1 INR = 1 ledger unit; 0 = no new BUY orders planned)
+WALLET_CASH_INR: Optional[float] = 7000.0    # Set to your exact free cash (e.g. 5000.0) to sync wallet; None = auto-track
 COINDCX_ONLY: bool = False                 # False = spot pairs such as ONDO/USDT on CoinDCX (no INR-market filter)
 USDINR_FALLBACK: float = 98.0              # Fallback rate if live USDT/INR cannot be fetched
 LIVE_QUOTE_DRIFT_WARN_PCT: float = 3.0     # Warn when live price drifts from the bar open used by the plan
@@ -56,9 +57,9 @@ WORK_DIR_OVERRIDE: Optional[str] = None    # Local override (e.g. crypto_backtes
 
 # Coins you ALREADY hold on CoinDCX (optional). Added once each.
 MANUAL_HOLDINGS_ADD: List[Dict[str, Any]] = [
-    {"coin": "ONDO", "units": 43.1, "entry_price_inr": 43.046, "entry_date": "2026-09-25"},
-    {"coin": "LTC", "units": 0.138, "entry_price_inr": 7107.9, "entry_date": "2026-09-25"},
-    {"coin": "H", "units": 132, "entry_price_inr": 7.4618, "entry_date": "2026-08-21"},
+    # {"coin": "ONDO", "units": 43.1, "entry_price_inr": 43.046, "entry_date": "2026-09-25"},
+    # {"coin": "LTC", "units": 0.138, "entry_price_inr": 7107.9, "entry_date": "2026-09-25"},
+    # {"coin": "H", "units": 132, "entry_price_inr": 7.4618, "entry_date": "2026-08-21"},
 ]
 # Positions sold manually: {"coin": "X", "entry_date": "YYYY-MM-DD", "exit_date": "YYYY-MM-DD", "exit_price_inr": 123.4}
 MANUAL_HOLDINGS_REMOVE: List[Dict[str, Any]] = []
@@ -2128,6 +2129,11 @@ def apply_manual_inputs(st: Dict[str, Any], grid: MarketGrid) -> List[str]:
         st["cash"] += float(c["amount_inr"])
         st["applied_cash_ids"].append(c["id"])
         notes.append(f"CASH {float(c['amount_inr']):+,.2f} ({c['id']})")
+    if WALLET_CASH_INR is not None:
+        old_cash = float(st["cash"])
+        st["cash"] = float(WALLET_CASH_INR)
+        if abs(st["cash"] - old_cash) > 0.01:
+            notes.append(f"WALLET SYNCED: {inr(old_cash)} -> {inr(st['cash'])}")
     return notes
 
 
@@ -2649,7 +2655,9 @@ def send_email(subject: str, html: str, text: str = "") -> None:
         return
     try:
         msg = MIMEMultipart("alternative")
-        msg["Subject"], msg["From"], msg["To"] = subject, f"{ENGINE_VERSION} <{GMAIL_USER}>", RECIPIENT_EMAIL
+        msg["Subject"] = subject
+        msg["From"] = GMAIL_USER
+        msg["To"] = RECIPIENT_EMAIL
         if text:
             msg.attach(MIMEText(text, "plain"))
         msg.attach(MIMEText(html, "html"))

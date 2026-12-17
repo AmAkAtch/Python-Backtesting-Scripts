@@ -1,0 +1,59 @@
+version: "1.0.0"
+strategy_rev:
+  layer_1_regime: "v2.1"
+  layer_2_alpha: "v2.1"
+  layer_3_router: "v2.0"
+
+# Hard cap: 8 global tunable parameters (anti-overfitting lock)
+global_params:
+  trend_long_days: 200          # TREND_LONG
+  trend_med_days: 50            # TREND_MED
+  vol_window_days: 20           # VOL_WIN (ATR / short-range window)
+  hysteresis_weeks: 2           # HYSTERESIS (consecutive closes for standard flip)
+  base_atr_mult: 2.0            # BASE_ATR_MULT (fixed ratios: 1.0, 1.5, 1.75)
+  vcp_ratio_max: 0.75           # VCP_RATIO (ATR_10 / ATR_50 ceiling)
+  hurdle_buffer_pct: 1.5        # HURDLE_BUF (extra edge above friction for swaps)
+  max_breakout_ext_atr: 1.5     # MAX_EXT (max ATR above pivot to block chasing)
+
+regime_gates:
+  nse:
+    breadth_200_bull: 0.55
+    breadth_50_bull: 0.50
+    breadth_200_bear: 0.35
+    breadth_50_bear: 0.25
+    vix_pct_calm_max: 0.65
+    vix_pct_panic_min: 0.85
+    vix_panic_floor: 20.0
+    flow_z_bull: 0.50
+    flow_z_bear: -1.00
+    thrust_pp_gain: 25.0
+    thrust_window_days: 15
+    breadth_gated_vix: true     # v2.1 patch: cap calm VIX when breadth < 0
+  crypto:
+    btc_sma50_vs_200_min: 0.98
+    stablecoin_30d_bull_pct: 1.5
+    stablecoin_30d_bear_pct: -1.0
+    funding_7d_pct_min: 0.90
+    funding_7d_ann_floor_pct: 20.0
+    veto_consecutive_weeks: 2
+    veto_pct_below_sma200: 7.0
+
+sleeves:
+  target_weights:
+    nse_core: 0.45
+    nse_tact: 0.20
+    crypto_core: 0.20
+    yield_reserve: 0.15
+  reserve_bands:
+    floor_pct: 5.0
+    baseline_pct: 15.0
+    chop_ceiling_pct: 35.0
+    dual_rail_nse_share: 0.80
+    dual_rail_crypto_share: 0.20
+  tranche_ramp:
+    weights: [0.25, 0.35, 0.40]
+    probe_stop_pct: 12.0
+    abort_cooldown_weeks: 8
+    recovery_draw_caps:
+      nse_max_share: 0.75
+      crypto_max_share: 0.25
